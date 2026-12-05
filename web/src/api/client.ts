@@ -3,6 +3,17 @@ const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 // Don't leave the UI spinning forever if the API doesn't answer.
 const TIMEOUT_MS = 8000;
 
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code?: string;
+
+  constructor(status: number, code?: string) {
+    super(code ?? `Request failed with status ${status}`);
+    this.status = status;
+    this.code = code;
+  }
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -20,8 +31,8 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 }
 
-export function apiGet<T>(path: string): Promise<T> {
-  return request<T>(path);
+export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+  return request<T>(path, { signal });
 }
 
 export function apiSend<T>(method: 'POST' | 'PATCH', path: string, body: unknown): Promise<T> {
