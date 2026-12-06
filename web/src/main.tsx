@@ -6,7 +6,16 @@ import App from './App';
 import './styles/base.css';
 import './styles/layout.css';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient(
+    {
+        defaultOptions: {
+            queries: {
+                staleTime: 30_000,
+                refetchOnWindowFocus: false,
+            }
+        }
+    }
+);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>

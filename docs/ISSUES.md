@@ -4,6 +4,21 @@ Issues reported by venue managers. Newest first.
 
 ---
 
+### Slots shown belong to the previous hall
+**Reported:** 13 Nov 2026 · Manager 02
+
+When I switch quickly between halls with the "Switch hall" dropdown, sometimes the slots shown don't belong to the hall I'm looking at. They look like the slots for the hall I was on before. If I reload the page they are correct.
+
+---
+
+### Guest told their booking was confirmed, but it isn't in the list
+**Reported:** 18 Nov 2026 · Manager 09
+
+I booked a slot for a guest and the screen said "Booking confirmed", so I told the guest it was confirmed. Later the booking wasn't in the bookings list and someone else had that slot. The guest was not happy.
+
+
+---
+
 ### Dashboard doesn't work when the venue Wi-Fi drops
 **Reported:** 26 Nov 2026 · Manager 31
 
@@ -29,20 +44,6 @@ On the calendar page, typing a hall name in the search box is really slow on my 
 **Reported:** 22 Nov 2026 · Manager 23
 
 There are two bookings for Yaba Hall C on the evening of 19 December, same guest, same details, made a second apart. The guest only booked once. We can only host one event, so I need to know which one is real.
-
----
-
-### Guest told their booking was confirmed, but it isn't in the list
-**Reported:** 18 Nov 2026 · Manager 09
-
-I booked a slot for a guest and the screen said "Booking confirmed", so I told the guest it was confirmed. Later the booking wasn't in the bookings list and someone else had that slot. The guest was not happy.
-
----
-
-### Slots shown belong to the previous hall
-**Reported:** 13 Nov 2026 · Manager 02
-
-When I switch quickly between halls with the "Switch hall" dropdown, sometimes the slots shown don't belong to the hall I'm looking at. They look like the slots for the hall I was on before. If I reload the page they are correct.
 
 ---
 

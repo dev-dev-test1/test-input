@@ -18,13 +18,16 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
+  const signal = init.signal ? AbortSignal.any([init.signal, controller.signal]): controller.signal;
+
   try {
-    const res = await fetch(`${API_URL}${path}`, { ...init, signal: controller.signal });
+    const res = await fetch(`${API_URL}${path}`, { ...init, signal: signal });
     if (!res.ok) {
       throw new Error(`Request failed with status ${res.status}`);
     }
     return (await res.json()) as T;
-  } catch {
+  } catch (err) {
+    if(init.signal?.aborted) throw err;
     throw new Error('Network error');
   } finally {
     clearTimeout(timer);

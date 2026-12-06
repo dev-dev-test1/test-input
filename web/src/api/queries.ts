@@ -1,4 +1,4 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Availability, Booking, Venue } from '../types';
 import { apiGet, apiSend } from './client';
 
@@ -18,10 +18,8 @@ export function useVenue(id: string) {
 
 export function useAvailability(venueId: string, from: string, to: string) {
     return useQuery({
-        queryKey: ['availability', venueId],
-        queryFn: () => apiGet<Availability>(`/venues/${venueId}/availability?from=${from}&to=${to}`),
-        // Keep the table on screen while the next venue loads so it doesn't flicker.
-        placeholderData: keepPreviousData,
+        queryKey: ['availability', venueId, from, to],
+        queryFn: ({signal}) => apiGet<Availability>(`/venues/${venueId}/availability?from=${from}&to=${to}`, signal),
     });
 }
 
